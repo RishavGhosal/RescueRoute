@@ -1,0 +1,68 @@
+{
+  "Flood Scenario": [
+    {
+      "report_id": "FLOOD-001",
+      "text": "Civilian report: Pine Bridge is washed out. Avoid all traffic.",
+      "severity": 5,
+      "confidence_hint": 0.92
+    },
+    {
+      "report_id": "FLOOD-002",
+      "text": "Shelter Northview Shelter needs 200 water bottles, 50 blankets, and insulin.",
+      "severity": 4,
+      "confidence_hint": 0.88
+    },
+    {
+      "report_id": "FLOOD-003",
+      "text": "Truck A has max payload 500 kg and starts from Supply Hub.",
+      "severity": 2,
+      "confidence_hint": 0.95
+    },
+    {
+      "report_id": "FLOOD-004",
+      "text": "Caller says water may be rising near River Road; road status uncertain.",
+      "severity": 3,
+      "confidence_hint": 0.54
+    }
+  ],
+  "Wildfire Scenario": [
+    {
+      "report_id": "FIRE-001",
+      "text": "Fire reported near Route C. Road status uncertain and smoke is heavy.",
+      "severity": 5,
+      "confidence_hint": 0.58
+    },
+    {
+      "report_id": "FIRE-002",
+      "text": "Ridge Shelter needs 160 water bottles, 25 first aid kits, and baby formula.",
+      "severity": 4,
+      "confidence_hint": 0.86
+    },
+    {
+      "report_id": "FIRE-003",
+      "text": "Van B has max payload 260 kg and starts from Supply Hub.",
+      "severity": 2,
+      "confidence_hint": 0.92
+    }
+  ],
+  "Earthquake Scenario": [
+    {
+      "report_id": "QUAKE-001",
+      "text": "Old Mill Overpass is impassable after a collapse. Avoid the overpass.",
+      "severity": 5,
+      "confidence_hint": 0.91
+    },
+    {
+      "report_id": "QUAKE-002",
+      "text": "East Gym Shelter needs 35 first aid kits, 120 battery packs, and water.",
+      "severity": 4,
+      "confidence_hint": 0.87
+    },
+    {
+      "report_id": "QUAKE-003",
+      "text": "Aftershocks reported near Harbor Road. Status uncertain until inspected.",
+      "severity": 4,
+      "confidence_hint": 0.5
+    }
+  ]
+}

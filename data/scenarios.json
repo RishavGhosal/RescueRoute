@@ -1,0 +1,20 @@
+[
+  {
+    "scenario": "Flood Scenario",
+    "summary": "Heavy rain has flooded low crossings near Pine Bridge. Northview Shelter is receiving evacuees and needs water, blankets, and medicine.",
+    "default_shelter": "Northview Shelter",
+    "default_vehicle": "Truck A"
+  },
+  {
+    "scenario": "Wildfire Scenario",
+    "summary": "A fast-moving wildfire has created smoke and uncertain road conditions near Route C. Ridge Shelter needs respiratory and infant supplies.",
+    "default_shelter": "Ridge Shelter",
+    "default_vehicle": "Van B"
+  },
+  {
+    "scenario": "Earthquake Scenario",
+    "summary": "Aftershocks damaged overpasses and power infrastructure. East Gym Shelter needs first aid kits, batteries, and water.",
+    "default_shelter": "East Gym Shelter",
+    "default_vehicle": "Truck C"
+  }
+]

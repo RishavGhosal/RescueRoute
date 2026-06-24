@@ -1,0 +1,5 @@
+streamlit>=1.36
+pandas>=2.0
+networkx>=3.2
+pydantic>=2.6
+pytest>=8.0

@@ -1,0 +1,36 @@
+{
+  "Flood Scenario": {
+    "nodes": ["Supply Hub", "Pine Bridge", "River Road", "Northview Shelter", "South High Shelter", "Hill Junction"],
+    "edges": [
+      {"from": "Supply Hub", "to": "Pine Bridge", "road_id": "Pine Bridge Approach", "distance": 4, "status": "impassable", "hazard": "washed out"},
+      {"from": "Pine Bridge", "to": "Northview Shelter", "road_id": "Pine Bridge North", "distance": 3, "status": "impassable", "hazard": "washed out"},
+      {"from": "Supply Hub", "to": "River Road", "road_id": "River Road West", "distance": 5, "status": "uncertain", "hazard": "rising water"},
+      {"from": "River Road", "to": "Northview Shelter", "road_id": "River Road East", "distance": 4, "status": "open", "hazard": ""},
+      {"from": "Supply Hub", "to": "Hill Junction", "road_id": "Highland Cutoff", "distance": 6, "status": "open", "hazard": ""},
+      {"from": "Hill Junction", "to": "Northview Shelter", "road_id": "Northview Ridge", "distance": 5, "status": "open", "hazard": ""},
+      {"from": "Hill Junction", "to": "South High Shelter", "road_id": "South High Road", "distance": 4, "status": "open", "hazard": ""}
+    ]
+  },
+  "Wildfire Scenario": {
+    "nodes": ["Supply Hub", "Route C", "Ridge Shelter", "West Community Center", "Lake Road", "North Spur"],
+    "edges": [
+      {"from": "Supply Hub", "to": "Route C", "road_id": "Route C South", "distance": 4, "status": "uncertain", "hazard": "smoke and fire proximity"},
+      {"from": "Route C", "to": "Ridge Shelter", "road_id": "Route C Ridge", "distance": 4, "status": "uncertain", "hazard": "fire proximity"},
+      {"from": "Supply Hub", "to": "Lake Road", "road_id": "Lake Road West", "distance": 6, "status": "open", "hazard": ""},
+      {"from": "Lake Road", "to": "North Spur", "road_id": "North Spur Connector", "distance": 4, "status": "open", "hazard": ""},
+      {"from": "North Spur", "to": "Ridge Shelter", "road_id": "Ridge Access", "distance": 5, "status": "hazardous", "hazard": "smoke"},
+      {"from": "Lake Road", "to": "West Community Center", "road_id": "West Community Access", "distance": 3, "status": "open", "hazard": ""}
+    ]
+  },
+  "Earthquake Scenario": {
+    "nodes": ["Supply Hub", "Old Mill Overpass", "East Gym Shelter", "Harbor Road", "Harbor Shelter", "Civic Loop"],
+    "edges": [
+      {"from": "Supply Hub", "to": "Old Mill Overpass", "road_id": "Old Mill Approach", "distance": 3, "status": "impassable", "hazard": "collapse"},
+      {"from": "Old Mill Overpass", "to": "East Gym Shelter", "road_id": "Old Mill East", "distance": 4, "status": "impassable", "hazard": "collapse"},
+      {"from": "Supply Hub", "to": "Civic Loop", "road_id": "Civic Loop West", "distance": 5, "status": "open", "hazard": ""},
+      {"from": "Civic Loop", "to": "East Gym Shelter", "road_id": "Gym Access", "distance": 4, "status": "open", "hazard": ""},
+      {"from": "Civic Loop", "to": "Harbor Road", "road_id": "Harbor Connector", "distance": 5, "status": "uncertain", "hazard": "aftershocks"},
+      {"from": "Harbor Road", "to": "Harbor Shelter", "road_id": "Harbor Road East", "distance": 2, "status": "uncertain", "hazard": "aftershocks"}
+    ]
+  }
+}

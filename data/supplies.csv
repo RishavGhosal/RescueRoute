@@ -1,0 +1,7 @@
+item,unit,weight_kg,priority
+water,bottle,1.0,1
+insulin,pack,0.2,1
+first aid kits,kit,4.0,1
+baby formula,can,0.5,2
+blankets,blanket,2.0,2
+batteries,pack,0.4,3

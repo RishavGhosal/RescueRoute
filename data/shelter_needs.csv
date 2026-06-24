@@ -1,0 +1,16 @@
+scenario,shelter_id,item,quantity
+Flood Scenario,Northview Shelter,water,200
+Flood Scenario,Northview Shelter,blankets,50
+Flood Scenario,Northview Shelter,insulin,20
+Flood Scenario,South High Shelter,water,120
+Flood Scenario,South High Shelter,first aid kits,18
+Wildfire Scenario,Ridge Shelter,water,160
+Wildfire Scenario,Ridge Shelter,first aid kits,25
+Wildfire Scenario,Ridge Shelter,baby formula,40
+Wildfire Scenario,West Community Center,blankets,40
+Wildfire Scenario,West Community Center,batteries,80
+Earthquake Scenario,East Gym Shelter,first aid kits,35
+Earthquake Scenario,East Gym Shelter,batteries,120
+Earthquake Scenario,East Gym Shelter,water,180
+Earthquake Scenario,Harbor Shelter,water,90
+Earthquake Scenario,Harbor Shelter,blankets,60

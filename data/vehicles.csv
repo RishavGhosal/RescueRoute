@@ -1,0 +1,7 @@
+scenario,vehicle_id,start_location,max_payload_kg,status
+Flood Scenario,Truck A,Supply Hub,500,available
+Flood Scenario,Van B,Supply Hub,250,available
+Wildfire Scenario,Van B,Supply Hub,260,available
+Wildfire Scenario,Truck A,Supply Hub,500,available
+Earthquake Scenario,Truck C,Supply Hub,420,available
+Earthquake Scenario,Van B,Supply Hub,250,maintenance_review
