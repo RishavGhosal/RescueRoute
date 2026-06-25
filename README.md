@@ -4,6 +4,18 @@ RescueRoute is designed as a human-in-the-loop decision-support prototype, not a
 
 This is a simulated decision-support prototype for educational purposes only. It is not intended for real emergency response, real routing, or real dispatch decisions.
 
+## Current Feature Set
+
+- Local Streamlit app for running simulated disaster logistics scenarios.
+- Local MCP-style data access layer for scenarios, road closures, hazards, shelters, vehicles, reports, and supplies.
+- Multi-agent-style workflow for signal ingest, terrain-aware route planning, manifest planning, and safety review.
+- Rich editable scenario data covering floods, wildfire/smoke, earthquake damage, blocked roads, severe weather, and medical surge.
+- Shelter metadata for capacity, occupancy, accessibility, supplies, safety score, and coordinates.
+- Ranked route alternatives with transparent score breakdowns.
+- Lightweight route-network visualization using Streamlit's built-in Graphviz chart support.
+- Visible MCP Tool Call Log and mandatory human approval gate.
+- Local evidence-bundle generation for capstone/demo review.
+
 ## Problem Statement
 
 Disaster coordinators often receive incomplete reports about damaged roads, shelter needs, and vehicle capacity. RescueRoute demonstrates how a multi-agent-style workflow can turn messy scenario text into structured recommendations while keeping every final decision under human review.
@@ -60,6 +72,17 @@ Streamlit UI
 
 During development, Codex used the available Ruflo MCP server for build-time orchestration checks and workflow guidance. The final app does not depend on Ruflo, Codex local NPX cache paths, hidden MCP runtimes, external APIs, or private keys.
 
+## Repository Layout
+
+```text
+app.py                  Streamlit user interface
+config/agent_skills.json Local agent configuration
+data/                   Editable local mock scenario, route, shelter, vehicle, and supply data
+src/                    MCP facade, agents, orchestrator, schemas, evaluation, visualization
+tests/                  Pytest coverage for workflow ordering, routing safety, manifest capacity, and UI-supporting helpers
+artifacts/              Generated evidence bundles, ignored by git
+```
+
 ## Setup
 
 ```powershell
@@ -76,6 +99,16 @@ streamlit run app.py
 
 Use the sidebar to choose a scenario, shelter, vehicle, road-closure toggle, hazard toggle, and safety confidence threshold. Run the full workflow for the cleanest demo path.
 
+For the current demo data, a good first run is:
+
+```text
+Scenario: Flood Scenario
+Shelter: Northview Shelter
+Vehicle: Truck A
+Road closures: enabled
+Hazard warnings: enabled
+```
+
 ## Scenario Data
 
 Editable local data lives under `data/`:
@@ -86,6 +119,17 @@ Editable local data lives under `data/`:
 - `shelter_needs.csv`, `vehicles.csv`, `supplies.csv`, and `emergency_reports.json` provide manifest, fleet, supply, and report inputs.
 
 The current sample data covers flood, wildfire, earthquake, blocked-road, severe-weather, and medical-surge conditions.
+
+To add or modify a scenario, update these files together:
+
+1. Add the scenario record in `data/scenarios.json`.
+2. Add route nodes, location metadata, and edges in `data/road_network.json`.
+3. Add shelter rows in `data/shelters.csv`.
+4. Add requested supplies in `data/shelter_needs.csv`.
+5. Add a vehicle in `data/vehicles.csv`.
+6. Add incoming report text in `data/emergency_reports.json`.
+
+If you introduce new supply item names, also add them to `data/supplies.csv` and, if needed, `config/agent_skills.json`.
 
 ## Route Visualization And Ranking
 
@@ -110,6 +154,8 @@ The router generates up to 8 candidate simple paths with NetworkX, excludes impa
 ```
 
 The Streamlit UI displays the top-ranked route, at least the top 3 alternatives when available, route score, score breakdown, risk flags, and destination shelter capacity/safety metadata.
+
+The score is intentionally simple and inspectable. It is not a real emergency-routing model.
 
 ## Run Tests
 
@@ -168,6 +214,7 @@ RescueRoute is intentionally limited:
 - Does not hide uncertainty.
 - Requires human approval for every simulated recommendation.
 - Fails safe when no verified safe route is available.
+- Uses heuristic scoring for educational explanation, not operational dispatch.
 
 ## Evaluation Metrics
 
