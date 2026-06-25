@@ -44,6 +44,8 @@ def build_safety_outcome_rows(recommendations: list[Recommendation]) -> list[dic
                 "route_found": bool(rec.route.path),
                 "route_path": " -> ".join(rec.route.path),
                 "route_confidence": rec.route.confidence,
+                "route_score": rec.route.score,
+                "route_alternative_count": len(rec.route.alternate_routes),
                 "contains_impassable": rec.route.contains_impassable,
                 "manifest_valid": rec.manifest.valid,
                 "manifest_total_weight_kg": rec.manifest.total_weight_kg,

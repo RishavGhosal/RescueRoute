@@ -20,9 +20,15 @@
     },
     {
       "report_id": "FLOOD-004",
-      "text": "Caller says water may be rising near River Road; road status uncertain.",
+      "text": "Caller says water may be rising near River Road and Valley School Shelter; road status uncertain.",
       "severity": 3,
       "confidence_hint": 0.54
+    },
+    {
+      "report_id": "FLOOD-005",
+      "text": "Meadow Clinic reports ambulance congestion and needs insulin refrigeration support near Northview Shelter.",
+      "severity": 4,
+      "confidence_hint": 0.82
     }
   ],
   "Wildfire Scenario": [
@@ -34,7 +40,7 @@
     },
     {
       "report_id": "FIRE-002",
-      "text": "Ridge Shelter needs 160 water bottles, 25 first aid kits, and baby formula.",
+      "text": "Ridge Shelter needs 160 water bottles, 25 first aid kits, 180 N95 masks, and baby formula.",
       "severity": 4,
       "confidence_hint": 0.86
     },
@@ -43,6 +49,12 @@
       "text": "Van B has max payload 260 kg and starts from Supply Hub.",
       "severity": 2,
       "confidence_hint": 0.92
+    },
+    {
+      "report_id": "FIRE-004",
+      "text": "Civic Dome Shelter has filtered air and may be the safer overflow shelter if smoke worsens.",
+      "severity": 3,
+      "confidence_hint": 0.76
     }
   ],
   "Earthquake Scenario": [
@@ -63,6 +75,44 @@
       "text": "Aftershocks reported near Harbor Road. Status uncertain until inspected.",
       "severity": 4,
       "confidence_hint": 0.5
+    },
+    {
+      "report_id": "QUAKE-004",
+      "text": "Library Shelter can take overflow evacuees and needs batteries and first aid kits for phone charging and triage.",
+      "severity": 3,
+      "confidence_hint": 0.82
+    }
+  ],
+  "Severe Weather Medical Surge": [
+    {
+      "report_id": "WEATHER-001",
+      "text": "Oak Tunnel is blocked by fallen trees and should be avoided until public works clears it.",
+      "severity": 5,
+      "confidence_hint": 0.9
+    },
+    {
+      "report_id": "WEATHER-002",
+      "text": "Storm Drain Crossing may flood during the next storm band; status uncertain.",
+      "severity": 4,
+      "confidence_hint": 0.56
+    },
+    {
+      "report_id": "WEATHER-003",
+      "text": "Civic Arena Shelter needs 260 water bottles, 45 first aid kits, 18 oxygen kits, and batteries.",
+      "severity": 4,
+      "confidence_hint": 0.86
+    },
+    {
+      "report_id": "WEATHER-004",
+      "text": "Lakeside Clinic is receiving a medical surge and ambulance traffic is slowing the Clinic Arena Connector.",
+      "severity": 4,
+      "confidence_hint": 0.81
+    },
+    {
+      "report_id": "WEATHER-005",
+      "text": "Truck D has max payload 520 kg and starts from Supply Hub.",
+      "severity": 2,
+      "confidence_hint": 0.94
     }
   ]
 }

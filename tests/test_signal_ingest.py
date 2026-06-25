@@ -27,3 +27,12 @@ def test_low_confidence_report_is_flagged():
     parsed = SignalIngestAgent().run(reports)[0]
 
     assert parsed.confidence < 0.7
+
+
+def test_new_supply_aliases_are_parsed_case_insensitively():
+    reports = [{"report_id": "R4", "text": "Ridge Shelter needs 12 N95 masks and 3 oxygen kits.", "severity": 4, "confidence_hint": 0.9}]
+
+    parsed = SignalIngestAgent().run(reports)[0]
+
+    assert {"item": "N95 masks", "quantity": 12} in parsed.details["requests"]
+    assert {"item": "oxygen kits", "quantity": 3} in parsed.details["requests"]

@@ -8,6 +8,7 @@ import streamlit as st
 
 from src.evaluation import compute_metrics
 from src.evidence_bundle import write_evidence_bundle
+from src.graph_visualization import build_route_network_dot
 from src.mcp_server import DATA_DIR
 from src.orchestrator import RescueRouteOrchestrator
 from src.utils import build_approval_record
@@ -23,9 +24,11 @@ DISCLAIMER = (
 def load_static_data():
     scenarios = json.loads((DATA_DIR / "scenarios.json").read_text(encoding="utf-8"))
     vehicles = pd.read_csv(DATA_DIR / "vehicles.csv")
+    shelters = pd.read_csv(DATA_DIR / "shelters.csv")
     shelter_needs = pd.read_csv(DATA_DIR / "shelter_needs.csv")
     reports = json.loads((DATA_DIR / "emergency_reports.json").read_text(encoding="utf-8"))
-    return scenarios, vehicles, shelter_needs, reports
+    road_network = json.loads((DATA_DIR / "road_network.json").read_text(encoding="utf-8"))
+    return scenarios, vehicles, shelters, shelter_needs, reports, road_network
 
 
 def get_orchestrator() -> RescueRouteOrchestrator:
@@ -61,7 +64,7 @@ def show_agent_skills(orchestrator: RescueRouteOrchestrator) -> None:
 
 def main() -> None:
     st.set_page_config(page_title="RescueRoute", layout="wide")
-    scenarios, vehicles, shelter_needs, raw_reports = load_static_data()
+    scenarios, vehicles, shelters, shelter_needs, raw_reports, road_networks = load_static_data()
     orchestrator = get_orchestrator()
 
     if "recommendations" not in st.session_state:
@@ -77,7 +80,8 @@ def main() -> None:
     scenario = st.sidebar.selectbox("Select scenario", scenario_names)
     scenario_meta = next(item for item in scenarios if item["scenario"] == scenario)
     scenario_vehicles = vehicles[vehicles["scenario"] == scenario]
-    scenario_shelters = sorted(shelter_needs[shelter_needs["scenario"] == scenario]["shelter_id"].unique())
+    scenario_shelter_rows = shelters[shelters["scenario"] == scenario]
+    scenario_shelters = sorted(scenario_shelter_rows["shelter_id"].unique())
 
     default_shelter_index = scenario_shelters.index(scenario_meta["default_shelter"]) if scenario_meta["default_shelter"] in scenario_shelters else 0
     default_vehicle_values = list(scenario_vehicles["vehicle_id"])
@@ -91,13 +95,18 @@ def main() -> None:
 
     st.header("Scenario Overview")
     st.write(scenario_meta["summary"])
+    st.caption(f"Hazard types: {', '.join(scenario_meta.get('hazard_types', []))}")
+    st.info(scenario_meta.get("planning_notes", "Keep uncertainty visible for human review."))
     col1, col2 = st.columns(2)
     with col1:
         st.subheader("Available Vehicles")
         st.dataframe(scenario_vehicles, hide_index=True, use_container_width=True)
     with col2:
-        st.subheader("Shelters and Needs")
-        st.dataframe(shelter_needs[shelter_needs["scenario"] == scenario], hide_index=True, use_container_width=True)
+        st.subheader("Shelter Metadata")
+        st.dataframe(scenario_shelter_rows, hide_index=True, use_container_width=True)
+
+    st.subheader("Shelter Needs")
+    st.dataframe(shelter_needs[shelter_needs["scenario"] == scenario], hide_index=True, use_container_width=True)
 
     st.header("Incoming Emergency Reports")
     report_rows = raw_reports[scenario]
@@ -122,12 +131,51 @@ def main() -> None:
             closures_enabled=closures_enabled,
             hazards_enabled=hazards_enabled,
         )
+    active_route = st.session_state.get("route")
+    active_route_path = active_route.path if active_route is not None else []
+    active_alternates = active_route.alternate_routes if active_route is not None else []
+    st.subheader("Route Network Visualization")
+    st.caption("Green nodes are shelters, blue nodes are supply points, red nodes are medical locations, red edges are blocked, orange edges are hazardous or uncertain, and the selected route is bold.")
+    st.graphviz_chart(
+        build_route_network_dot(
+            road_networks[scenario],
+            selected_route=active_route_path,
+            ranked_routes=active_alternates,
+        ),
+        use_container_width=True,
+    )
     if "route" in st.session_state:
         route = st.session_state.route
-        st.write("Candidate route:", " -> ".join(route.path) if route.path else "No verified safe route available.")
+        st.write("Top-ranked route:", " -> ".join(route.path) if route.path else "No verified safe route available.")
         st.metric("Total distance / cost", route.total_distance)
+        st.metric("Estimated travel time minutes", route.total_time_min)
+        st.metric("Route score", route.score)
         st.write("Blocked roads avoided:", route.avoided_roads or "None")
         st.write("Risk flags:", route.risk_flags or "None")
+        if route.destination_metadata:
+            st.write(
+                "Destination shelter capacity:",
+                f"{route.destination_metadata.get('available_capacity')} available of {route.destination_metadata.get('capacity')}",
+            )
+            st.write("Destination shelter safety score:", route.destination_metadata.get("safety_score"))
+        if route.score_breakdown:
+            st.write("Score breakdown")
+            st.dataframe(pd.DataFrame([route.score_breakdown]), hide_index=True, use_container_width=True)
+        if route.alternate_routes:
+            st.subheader("Ranked Route Alternatives")
+            alternate_rows = [
+                {
+                    "rank": alt.rank,
+                    "route": " -> ".join(alt.path),
+                    "distance": alt.total_distance,
+                    "travel_time_min": alt.total_time_min,
+                    "score": alt.score,
+                    "risk_flags": "; ".join(alt.risk_flags) or "None",
+                    "reason": alt.explanation,
+                }
+                for alt in route.alternate_routes[:3]
+            ]
+            st.dataframe(pd.DataFrame(alternate_rows), hide_index=True, use_container_width=True)
         st.progress(route.confidence, text=f"Route confidence: {route.confidence:.0%}")
         st.caption(route.explanation)
 

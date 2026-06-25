@@ -5,3 +5,5 @@ Wildfire Scenario,Van B,Supply Hub,260,available
 Wildfire Scenario,Truck A,Supply Hub,500,available
 Earthquake Scenario,Truck C,Supply Hub,420,available
 Earthquake Scenario,Van B,Supply Hub,250,maintenance_review
+Severe Weather Medical Surge,Truck D,Supply Hub,520,available
+Severe Weather Medical Surge,Van C,Supply Hub,260,available

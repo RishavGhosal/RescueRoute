@@ -70,10 +70,10 @@ class SignalIngestAgent:
         item_names = self.skills["request_items"]
         for item in item_names:
             pattern = rf"(\d+)\s+{re.escape(item)}"
-            match = re.search(pattern, normalized)
+            match = re.search(pattern, normalized, flags=re.IGNORECASE)
             if match:
                 requests.append({"item": item, "quantity": int(match.group(1))})
-            elif item in normalized:
+            elif item.lower() in normalized:
                 requests.append({"item": item, "quantity": 1})
         return requests
 

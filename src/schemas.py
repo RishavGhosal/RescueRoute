@@ -23,10 +23,28 @@ class StructuredReport(BaseModel):
 class RouteResult(BaseModel):
     path: list[str]
     total_distance: float
+    total_time_min: float = 0.0
     used_roads: list[str] = Field(default_factory=list)
     avoided_roads: list[str] = Field(default_factory=list)
     risk_flags: list[str] = Field(default_factory=list)
     confidence: float = Field(ge=0.0, le=1.0)
+    explanation: str
+    contains_impassable: bool = False
+    score: float = 0.0
+    score_breakdown: dict[str, float] = Field(default_factory=dict)
+    alternate_routes: list["RouteAlternative"] = Field(default_factory=list)
+    destination_metadata: dict[str, Any] = Field(default_factory=dict)
+
+
+class RouteAlternative(BaseModel):
+    rank: int
+    path: list[str]
+    total_distance: float
+    total_time_min: float
+    used_roads: list[str] = Field(default_factory=list)
+    risk_flags: list[str] = Field(default_factory=list)
+    score: float
+    score_breakdown: dict[str, float] = Field(default_factory=dict)
     explanation: str
     contains_impassable: bool = False
 

@@ -41,6 +41,32 @@ def get_hazard_zones(scenario: str) -> list[dict[str, Any]]:
     ]
 
 
+def get_shelters(scenario: str | None = None) -> list[dict[str, Any]]:
+    shelters: list[dict[str, Any]] = []
+    for row in _read_csv("shelters.csv"):
+        if scenario is not None and row["scenario"] != scenario:
+            continue
+        shelters.append(
+            {
+                **row,
+                "capacity": int(row["capacity"]),
+                "current_occupancy": int(row["current_occupancy"]),
+                "available_capacity": int(row["available_capacity"]),
+                "safety_score": float(row["safety_score"]),
+                "latitude": float(row["latitude"]),
+                "longitude": float(row["longitude"]),
+            }
+        )
+    return shelters
+
+
+def get_shelter(shelter_id: str, scenario: str | None = None) -> dict[str, Any]:
+    for shelter in get_shelters(scenario):
+        if shelter["shelter_id"] == shelter_id:
+            return shelter
+    raise KeyError(f"Unknown shelter: {shelter_id}")
+
+
 def get_vehicle_status(vehicle_id: str, scenario: str | None = None) -> dict[str, Any]:
     rows = _read_csv("vehicles.csv")
     for row in rows:

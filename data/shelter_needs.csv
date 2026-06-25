@@ -4,13 +4,35 @@ Flood Scenario,Northview Shelter,blankets,50
 Flood Scenario,Northview Shelter,insulin,20
 Flood Scenario,South High Shelter,water,120
 Flood Scenario,South High Shelter,first aid kits,18
+Flood Scenario,South High Shelter,cots,35
+Flood Scenario,Valley School Shelter,water,100
+Flood Scenario,Valley School Shelter,hygiene kits,60
+Flood Scenario,Valley School Shelter,blankets,45
 Wildfire Scenario,Ridge Shelter,water,160
 Wildfire Scenario,Ridge Shelter,first aid kits,25
 Wildfire Scenario,Ridge Shelter,baby formula,40
+Wildfire Scenario,Ridge Shelter,N95 masks,180
 Wildfire Scenario,West Community Center,blankets,40
 Wildfire Scenario,West Community Center,batteries,80
+Wildfire Scenario,Civic Dome Shelter,water,220
+Wildfire Scenario,Civic Dome Shelter,N95 masks,240
+Wildfire Scenario,Civic Dome Shelter,baby formula,35
 Earthquake Scenario,East Gym Shelter,first aid kits,35
 Earthquake Scenario,East Gym Shelter,batteries,120
 Earthquake Scenario,East Gym Shelter,water,180
 Earthquake Scenario,Harbor Shelter,water,90
 Earthquake Scenario,Harbor Shelter,blankets,60
+Earthquake Scenario,Harbor Shelter,radios,25
+Earthquake Scenario,Library Shelter,batteries,90
+Earthquake Scenario,Library Shelter,first aid kits,20
+Earthquake Scenario,Library Shelter,water,110
+Severe Weather Medical Surge,Civic Arena Shelter,water,260
+Severe Weather Medical Surge,Civic Arena Shelter,first aid kits,45
+Severe Weather Medical Surge,Civic Arena Shelter,oxygen kits,18
+Severe Weather Medical Surge,Civic Arena Shelter,batteries,140
+Severe Weather Medical Surge,North Elementary Shelter,water,130
+Severe Weather Medical Surge,North Elementary Shelter,blankets,70
+Severe Weather Medical Surge,North Elementary Shelter,baby formula,30
+Severe Weather Medical Surge,Fairgrounds Shelter,water,180
+Severe Weather Medical Surge,Fairgrounds Shelter,cots,80
+Severe Weather Medical Surge,Fairgrounds Shelter,first aid kits,30

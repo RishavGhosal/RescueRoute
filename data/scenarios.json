@@ -1,20 +1,38 @@
 [
   {
     "scenario": "Flood Scenario",
-    "summary": "Heavy rain has flooded low crossings near Pine Bridge. Northview Shelter is receiving evacuees and needs water, blankets, and medicine.",
+    "summary": "Heavy rain has flooded low crossings near Pine Bridge and River Road. Northview Shelter is receiving evacuees while Valley School Shelter remains a safer overflow option.",
+    "hazard_types": ["flood", "blocked road", "medical emergency"],
     "default_shelter": "Northview Shelter",
-    "default_vehicle": "Truck A"
+    "default_vehicle": "Truck A",
+    "severity": 5,
+    "planning_notes": "Avoid Pine Bridge. Keep uncertain water levels near River Road visible for review."
   },
   {
     "scenario": "Wildfire Scenario",
-    "summary": "A fast-moving wildfire has created smoke and uncertain road conditions near Route C. Ridge Shelter needs respiratory and infant supplies.",
+    "summary": "A fast-moving wildfire has created smoke and changing access near Route C. Ridge Shelter needs respiratory, infant, and hydration supplies.",
+    "hazard_types": ["wildfire", "smoke", "blocked road"],
     "default_shelter": "Ridge Shelter",
-    "default_vehicle": "Van B"
+    "default_vehicle": "Van B",
+    "severity": 5,
+    "planning_notes": "Favor routes with lower smoke exposure even when they are longer."
   },
   {
     "scenario": "Earthquake Scenario",
-    "summary": "Aftershocks damaged overpasses and power infrastructure. East Gym Shelter needs first aid kits, batteries, and water.",
+    "summary": "Aftershocks damaged overpasses and power infrastructure. East Gym Shelter and Harbor Shelter need first aid, batteries, and water.",
+    "hazard_types": ["earthquake", "blocked road", "power outage", "medical emergency"],
     "default_shelter": "East Gym Shelter",
-    "default_vehicle": "Truck C"
+    "default_vehicle": "Truck C",
+    "severity": 4,
+    "planning_notes": "Do not use Old Mill Overpass. Aftershock-prone roads require human review."
+  },
+  {
+    "scenario": "Severe Weather Medical Surge",
+    "summary": "Wind damage, localized flooding, and a clinic overflow have created a mixed severe-weather and medical-support scenario around Lakeside Clinic.",
+    "hazard_types": ["severe weather", "flood", "medical emergency", "blocked road"],
+    "default_shelter": "Civic Arena Shelter",
+    "default_vehicle": "Truck D",
+    "severity": 4,
+    "planning_notes": "Balance road safety against shelter medical capacity and backup-power availability."
   }
 ]

@@ -1,0 +1,13 @@
+scenario,shelter_id,capacity,current_occupancy,available_capacity,accessibility,supplies,safety_score,latitude,longitude,notes
+Flood Scenario,Northview Shelter,320,245,75,wheelchair accessible; generator backup,water; blankets; insulin refrigeration,0.82,37.803,-122.392,Primary flood evacuation shelter with moderate remaining capacity.
+Flood Scenario,South High Shelter,260,130,130,wheelchair accessible; pet area,water; first aid kits; cots,0.88,37.764,-122.391,High-ground shelter with strong accessibility and lower flood exposure.
+Flood Scenario,Valley School Shelter,180,95,85,wheelchair accessible; family reunification desk,water; blankets; hygiene kits,0.79,37.786,-122.386,Overflow shelter near localized flooding watch zone.
+Wildfire Scenario,Ridge Shelter,220,175,45,wheelchair accessible; filtered air room,water; N95 masks; baby formula; first aid kits,0.76,37.812,-122.398,Closest shelter to ridge evacuees but affected by smoke exposure.
+Wildfire Scenario,West Community Center,300,110,190,wheelchair accessible; pet area,blankets; batteries; water,0.90,37.786,-122.438,Lower smoke exposure and high remaining capacity.
+Wildfire Scenario,Civic Dome Shelter,420,230,190,wheelchair accessible; HVAC filtration; generator backup,water; N95 masks; cots; baby formula,0.92,37.802,-122.445,Best air-filtration profile for smoke-sensitive evacuees.
+Earthquake Scenario,East Gym Shelter,280,190,90,wheelchair accessible; generator backup,first aid kits; batteries; water,0.84,37.789,-122.384,Primary shelter away from Old Mill collapse zone.
+Earthquake Scenario,Harbor Shelter,170,120,50,limited wheelchair access,water; blankets; radios,0.72,37.764,-122.381,Harbor route remains aftershock-prone and needs review.
+Earthquake Scenario,Library Shelter,210,80,130,wheelchair accessible; quiet medical room,batteries; first aid kits; water; phone charging,0.87,37.795,-122.397,Good overflow option with lower structural-risk score.
+Severe Weather Medical Surge,Civic Arena Shelter,500,330,170,wheelchair accessible; generator backup; triage room,water; blankets; first aid kits; oxygen kits; batteries,0.91,37.805,-122.430,Large-capacity shelter with medical triage support.
+Severe Weather Medical Surge,North Elementary Shelter,240,150,90,wheelchair accessible; family area,water; blankets; baby formula; hygiene kits,0.86,37.813,-122.421,Useful family overflow shelter north of the arena.
+Severe Weather Medical Surge,Fairgrounds Shelter,360,170,190,wheelchair accessible; pet area; generator backup,water; cots; batteries; first aid kits,0.89,37.767,-122.428,South-side shelter with strong capacity and weather resilience.

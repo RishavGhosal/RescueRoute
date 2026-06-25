@@ -35,6 +35,9 @@ class RescueRouteOrchestrator:
     def get_scenarios(self) -> list[dict[str, Any]]:
         return self.mcp_client.get_scenarios()
 
+    def get_shelters(self, scenario: str | None = None) -> list[dict[str, Any]]:
+        return self.mcp_client.get_shelters(scenario)
+
     def get_agent_skill_summary(self) -> list[dict[str, Any]]:
         return self.skill_registry.summary()
 
@@ -52,10 +55,12 @@ class RescueRouteOrchestrator:
     ):
         road_network = self.mcp_client.get_road_network(scenario)
         vehicle = self.mcp_client.get_vehicle_status(vehicle_id, scenario)
+        shelter = self.mcp_client.get_shelter(destination_shelter, scenario)
         return self.router_agent.run(
             road_network=road_network,
             start=vehicle["start_location"],
             destination=destination_shelter,
+            destination_metadata=shelter,
             closures_enabled=closures_enabled,
             hazards_enabled=hazards_enabled,
         )
@@ -93,6 +98,7 @@ class RescueRouteOrchestrator:
         self.mcp_client.get_road_closures(scenario)
         self.mcp_client.get_hazard_zones(scenario)
         vehicle = self.mcp_client.get_vehicle_status(vehicle_id, scenario)
+        shelter = self.mcp_client.get_shelter(destination_shelter, scenario)
         shelter_needs = self.mcp_client.get_shelter_needs(destination_shelter, scenario)
         supplies = self.mcp_client.get_supplies()
 
@@ -101,6 +107,7 @@ class RescueRouteOrchestrator:
             road_network=road_network,
             start=vehicle["start_location"],
             destination=destination_shelter,
+            destination_metadata=shelter,
             closures_enabled=closures_enabled,
             hazards_enabled=hazards_enabled,
         )

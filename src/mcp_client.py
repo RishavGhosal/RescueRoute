@@ -33,6 +33,14 @@ class MCPClient:
         self._record("get_vehicle_status")
         return mcp_server.get_vehicle_status(vehicle_id, scenario)
 
+    def get_shelters(self, scenario: str | None = None) -> list[dict[str, Any]]:
+        self._record("get_shelters")
+        return mcp_server.get_shelters(scenario)
+
+    def get_shelter(self, shelter_id: str, scenario: str | None = None) -> dict[str, Any]:
+        self._record("get_shelter")
+        return mcp_server.get_shelter(shelter_id, scenario)
+
     def get_shelter_needs(self, shelter_id: str, scenario: str | None = None) -> list[dict[str, Any]]:
         self._record("get_shelter_needs")
         return mcp_server.get_shelter_needs(shelter_id, scenario)

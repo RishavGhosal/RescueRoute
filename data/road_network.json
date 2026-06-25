@@ -1,36 +1,115 @@
 {
   "Flood Scenario": {
-    "nodes": ["Supply Hub", "Pine Bridge", "River Road", "Northview Shelter", "South High Shelter", "Hill Junction"],
+    "nodes": ["Supply Hub", "Pine Bridge", "River Road", "Northview Shelter", "South High Shelter", "Hill Junction", "West Warehouse", "Meadow Clinic", "Valley School Shelter"],
+    "locations": {
+      "Supply Hub": {"type": "supply_hub", "latitude": 37.780, "longitude": -122.420, "risk_score": 0.02},
+      "Pine Bridge": {"type": "road_node", "latitude": 37.793, "longitude": -122.408, "risk_score": 0.95},
+      "River Road": {"type": "road_node", "latitude": 37.789, "longitude": -122.398, "risk_score": 0.45},
+      "Northview Shelter": {"type": "shelter", "latitude": 37.803, "longitude": -122.392, "risk_score": 0.12},
+      "South High Shelter": {"type": "shelter", "latitude": 37.764, "longitude": -122.391, "risk_score": 0.10},
+      "Hill Junction": {"type": "road_node", "latitude": 37.772, "longitude": -122.405, "risk_score": 0.08},
+      "West Warehouse": {"type": "supply_cache", "latitude": 37.776, "longitude": -122.434, "risk_score": 0.06},
+      "Meadow Clinic": {"type": "medical", "latitude": 37.795, "longitude": -122.424, "risk_score": 0.30},
+      "Valley School Shelter": {"type": "shelter", "latitude": 37.786, "longitude": -122.386, "risk_score": 0.14}
+    },
     "edges": [
-      {"from": "Supply Hub", "to": "Pine Bridge", "road_id": "Pine Bridge Approach", "distance": 4, "status": "impassable", "hazard": "washed out"},
-      {"from": "Pine Bridge", "to": "Northview Shelter", "road_id": "Pine Bridge North", "distance": 3, "status": "impassable", "hazard": "washed out"},
-      {"from": "Supply Hub", "to": "River Road", "road_id": "River Road West", "distance": 5, "status": "uncertain", "hazard": "rising water"},
-      {"from": "River Road", "to": "Northview Shelter", "road_id": "River Road East", "distance": 4, "status": "open", "hazard": ""},
-      {"from": "Supply Hub", "to": "Hill Junction", "road_id": "Highland Cutoff", "distance": 6, "status": "open", "hazard": ""},
-      {"from": "Hill Junction", "to": "Northview Shelter", "road_id": "Northview Ridge", "distance": 5, "status": "open", "hazard": ""},
-      {"from": "Hill Junction", "to": "South High Shelter", "road_id": "South High Road", "distance": 4, "status": "open", "hazard": ""}
+      {"from": "Supply Hub", "to": "Pine Bridge", "road_id": "Pine Bridge Approach", "distance": 4, "travel_time_min": 9, "status": "impassable", "hazard": "washed out", "hazard_type": "flood", "risk_score": 1.0},
+      {"from": "Pine Bridge", "to": "Northview Shelter", "road_id": "Pine Bridge North", "distance": 3, "travel_time_min": 7, "status": "impassable", "hazard": "washed out", "hazard_type": "flood", "risk_score": 1.0},
+      {"from": "Supply Hub", "to": "River Road", "road_id": "River Road West", "distance": 5, "travel_time_min": 13, "status": "uncertain", "hazard": "rising water", "hazard_type": "flood", "risk_score": 0.55},
+      {"from": "River Road", "to": "Northview Shelter", "road_id": "River Road East", "distance": 4, "travel_time_min": 10, "status": "open", "hazard": "standing water nearby", "hazard_type": "flood", "risk_score": 0.22},
+      {"from": "Supply Hub", "to": "Hill Junction", "road_id": "Highland Cutoff", "distance": 6, "travel_time_min": 16, "status": "open", "hazard": "", "hazard_type": "", "risk_score": 0.06},
+      {"from": "Hill Junction", "to": "Northview Shelter", "road_id": "Northview Ridge", "distance": 5, "travel_time_min": 14, "status": "open", "hazard": "", "hazard_type": "", "risk_score": 0.08},
+      {"from": "Hill Junction", "to": "South High Shelter", "road_id": "South High Road", "distance": 4, "travel_time_min": 11, "status": "open", "hazard": "", "hazard_type": "", "risk_score": 0.05},
+      {"from": "Supply Hub", "to": "West Warehouse", "road_id": "West Warehouse Access", "distance": 3, "travel_time_min": 8, "status": "open", "hazard": "", "hazard_type": "", "risk_score": 0.04},
+      {"from": "West Warehouse", "to": "Meadow Clinic", "road_id": "Meadow Clinic Connector", "distance": 4, "travel_time_min": 12, "status": "hazardous", "hazard": "debris and ambulance traffic", "hazard_type": "medical emergency", "risk_score": 0.38},
+      {"from": "Meadow Clinic", "to": "Northview Shelter", "road_id": "Clinic North Link", "distance": 5, "travel_time_min": 13, "status": "open", "hazard": "medical surge traffic", "hazard_type": "medical emergency", "risk_score": 0.20},
+      {"from": "River Road", "to": "Valley School Shelter", "road_id": "Valley School Spur", "distance": 3, "travel_time_min": 8, "status": "uncertain", "hazard": "localized flooding", "hazard_type": "flood", "risk_score": 0.32},
+      {"from": "Valley School Shelter", "to": "Northview Shelter", "road_id": "Valley North Connector", "distance": 3, "travel_time_min": 9, "status": "open", "hazard": "", "hazard_type": "", "risk_score": 0.08},
+      {"from": "Hill Junction", "to": "Valley School Shelter", "road_id": "Hill Valley Connector", "distance": 5, "travel_time_min": 12, "status": "open", "hazard": "", "hazard_type": "", "risk_score": 0.07}
     ]
   },
   "Wildfire Scenario": {
-    "nodes": ["Supply Hub", "Route C", "Ridge Shelter", "West Community Center", "Lake Road", "North Spur"],
+    "nodes": ["Supply Hub", "Route C", "Ridge Shelter", "West Community Center", "Lake Road", "North Spur", "Civic Dome Shelter", "Forest Ranger Station", "South Ridge Cutoff"],
+    "locations": {
+      "Supply Hub": {"type": "supply_hub", "latitude": 37.780, "longitude": -122.420, "risk_score": 0.03},
+      "Route C": {"type": "road_node", "latitude": 37.796, "longitude": -122.407, "risk_score": 0.65},
+      "Ridge Shelter": {"type": "shelter", "latitude": 37.812, "longitude": -122.398, "risk_score": 0.22},
+      "West Community Center": {"type": "shelter", "latitude": 37.786, "longitude": -122.438, "risk_score": 0.12},
+      "Lake Road": {"type": "road_node", "latitude": 37.775, "longitude": -122.446, "risk_score": 0.08},
+      "North Spur": {"type": "road_node", "latitude": 37.806, "longitude": -122.431, "risk_score": 0.18},
+      "Civic Dome Shelter": {"type": "shelter", "latitude": 37.802, "longitude": -122.445, "risk_score": 0.09},
+      "Forest Ranger Station": {"type": "command_post", "latitude": 37.818, "longitude": -122.417, "risk_score": 0.35},
+      "South Ridge Cutoff": {"type": "road_node", "latitude": 37.792, "longitude": -122.386, "risk_score": 0.28}
+    },
     "edges": [
-      {"from": "Supply Hub", "to": "Route C", "road_id": "Route C South", "distance": 4, "status": "uncertain", "hazard": "smoke and fire proximity"},
-      {"from": "Route C", "to": "Ridge Shelter", "road_id": "Route C Ridge", "distance": 4, "status": "uncertain", "hazard": "fire proximity"},
-      {"from": "Supply Hub", "to": "Lake Road", "road_id": "Lake Road West", "distance": 6, "status": "open", "hazard": ""},
-      {"from": "Lake Road", "to": "North Spur", "road_id": "North Spur Connector", "distance": 4, "status": "open", "hazard": ""},
-      {"from": "North Spur", "to": "Ridge Shelter", "road_id": "Ridge Access", "distance": 5, "status": "hazardous", "hazard": "smoke"},
-      {"from": "Lake Road", "to": "West Community Center", "road_id": "West Community Access", "distance": 3, "status": "open", "hazard": ""}
+      {"from": "Supply Hub", "to": "Route C", "road_id": "Route C South", "distance": 4, "travel_time_min": 11, "status": "uncertain", "hazard": "smoke and fire proximity", "hazard_type": "wildfire", "risk_score": 0.58},
+      {"from": "Route C", "to": "Ridge Shelter", "road_id": "Route C Ridge", "distance": 4, "travel_time_min": 12, "status": "uncertain", "hazard": "fire proximity", "hazard_type": "wildfire", "risk_score": 0.62},
+      {"from": "Supply Hub", "to": "Lake Road", "road_id": "Lake Road West", "distance": 6, "travel_time_min": 15, "status": "open", "hazard": "", "hazard_type": "", "risk_score": 0.06},
+      {"from": "Lake Road", "to": "North Spur", "road_id": "North Spur Connector", "distance": 4, "travel_time_min": 11, "status": "open", "hazard": "light smoke", "hazard_type": "smoke", "risk_score": 0.16},
+      {"from": "North Spur", "to": "Ridge Shelter", "road_id": "Ridge Access", "distance": 5, "travel_time_min": 16, "status": "hazardous", "hazard": "smoke", "hazard_type": "smoke", "risk_score": 0.42},
+      {"from": "Lake Road", "to": "West Community Center", "road_id": "West Community Access", "distance": 3, "travel_time_min": 8, "status": "open", "hazard": "", "hazard_type": "", "risk_score": 0.05},
+      {"from": "West Community Center", "to": "Civic Dome Shelter", "road_id": "Civic Dome Connector", "distance": 3, "travel_time_min": 8, "status": "open", "hazard": "", "hazard_type": "", "risk_score": 0.04},
+      {"from": "Civic Dome Shelter", "to": "North Spur", "road_id": "North Civic Spur", "distance": 4, "travel_time_min": 12, "status": "open", "hazard": "smoke visible", "hazard_type": "smoke", "risk_score": 0.18},
+      {"from": "Route C", "to": "Forest Ranger Station", "road_id": "Ranger Station Road", "distance": 3, "travel_time_min": 10, "status": "hazardous", "hazard": "fire crews staged", "hazard_type": "wildfire", "risk_score": 0.48},
+      {"from": "Forest Ranger Station", "to": "Ridge Shelter", "road_id": "Ranger Ridge Service Road", "distance": 3, "travel_time_min": 11, "status": "open", "hazard": "controlled burn nearby", "hazard_type": "wildfire", "risk_score": 0.25},
+      {"from": "Supply Hub", "to": "South Ridge Cutoff", "road_id": "South Ridge Cutoff West", "distance": 7, "travel_time_min": 17, "status": "open", "hazard": "", "hazard_type": "", "risk_score": 0.07},
+      {"from": "South Ridge Cutoff", "to": "Ridge Shelter", "road_id": "South Ridge Shelter Access", "distance": 5, "travel_time_min": 15, "status": "open", "hazard": "wind shift watch", "hazard_type": "wildfire", "risk_score": 0.20}
     ]
   },
   "Earthquake Scenario": {
-    "nodes": ["Supply Hub", "Old Mill Overpass", "East Gym Shelter", "Harbor Road", "Harbor Shelter", "Civic Loop"],
+    "nodes": ["Supply Hub", "Old Mill Overpass", "East Gym Shelter", "Harbor Road", "Harbor Shelter", "Civic Loop", "Transit Depot", "Library Shelter", "Power Substation"],
+    "locations": {
+      "Supply Hub": {"type": "supply_hub", "latitude": 37.780, "longitude": -122.420, "risk_score": 0.03},
+      "Old Mill Overpass": {"type": "road_node", "latitude": 37.788, "longitude": -122.410, "risk_score": 0.95},
+      "East Gym Shelter": {"type": "shelter", "latitude": 37.789, "longitude": -122.384, "risk_score": 0.15},
+      "Harbor Road": {"type": "road_node", "latitude": 37.770, "longitude": -122.389, "risk_score": 0.38},
+      "Harbor Shelter": {"type": "shelter", "latitude": 37.764, "longitude": -122.381, "risk_score": 0.22},
+      "Civic Loop": {"type": "road_node", "latitude": 37.779, "longitude": -122.397, "risk_score": 0.10},
+      "Transit Depot": {"type": "supply_cache", "latitude": 37.774, "longitude": -122.413, "risk_score": 0.12},
+      "Library Shelter": {"type": "shelter", "latitude": 37.795, "longitude": -122.397, "risk_score": 0.13},
+      "Power Substation": {"type": "utility", "latitude": 37.782, "longitude": -122.390, "risk_score": 0.40}
+    },
     "edges": [
-      {"from": "Supply Hub", "to": "Old Mill Overpass", "road_id": "Old Mill Approach", "distance": 3, "status": "impassable", "hazard": "collapse"},
-      {"from": "Old Mill Overpass", "to": "East Gym Shelter", "road_id": "Old Mill East", "distance": 4, "status": "impassable", "hazard": "collapse"},
-      {"from": "Supply Hub", "to": "Civic Loop", "road_id": "Civic Loop West", "distance": 5, "status": "open", "hazard": ""},
-      {"from": "Civic Loop", "to": "East Gym Shelter", "road_id": "Gym Access", "distance": 4, "status": "open", "hazard": ""},
-      {"from": "Civic Loop", "to": "Harbor Road", "road_id": "Harbor Connector", "distance": 5, "status": "uncertain", "hazard": "aftershocks"},
-      {"from": "Harbor Road", "to": "Harbor Shelter", "road_id": "Harbor Road East", "distance": 2, "status": "uncertain", "hazard": "aftershocks"}
+      {"from": "Supply Hub", "to": "Old Mill Overpass", "road_id": "Old Mill Approach", "distance": 3, "travel_time_min": 8, "status": "impassable", "hazard": "collapse", "hazard_type": "blocked road", "risk_score": 1.0},
+      {"from": "Old Mill Overpass", "to": "East Gym Shelter", "road_id": "Old Mill East", "distance": 4, "travel_time_min": 9, "status": "impassable", "hazard": "collapse", "hazard_type": "blocked road", "risk_score": 1.0},
+      {"from": "Supply Hub", "to": "Civic Loop", "road_id": "Civic Loop West", "distance": 5, "travel_time_min": 13, "status": "open", "hazard": "", "hazard_type": "", "risk_score": 0.07},
+      {"from": "Civic Loop", "to": "East Gym Shelter", "road_id": "Gym Access", "distance": 4, "travel_time_min": 11, "status": "open", "hazard": "minor debris", "hazard_type": "earthquake", "risk_score": 0.16},
+      {"from": "Civic Loop", "to": "Harbor Road", "road_id": "Harbor Connector", "distance": 5, "travel_time_min": 15, "status": "uncertain", "hazard": "aftershocks", "hazard_type": "earthquake", "risk_score": 0.42},
+      {"from": "Harbor Road", "to": "Harbor Shelter", "road_id": "Harbor Road East", "distance": 2, "travel_time_min": 7, "status": "uncertain", "hazard": "aftershocks", "hazard_type": "earthquake", "risk_score": 0.38},
+      {"from": "Supply Hub", "to": "Transit Depot", "road_id": "Transit Depot Service Road", "distance": 3, "travel_time_min": 9, "status": "open", "hazard": "", "hazard_type": "", "risk_score": 0.08},
+      {"from": "Transit Depot", "to": "Library Shelter", "road_id": "Library Connector", "distance": 4, "travel_time_min": 10, "status": "open", "hazard": "traffic signal outage", "hazard_type": "power outage", "risk_score": 0.18},
+      {"from": "Library Shelter", "to": "East Gym Shelter", "road_id": "Library Gym Link", "distance": 3, "travel_time_min": 9, "status": "open", "hazard": "", "hazard_type": "", "risk_score": 0.07},
+      {"from": "Transit Depot", "to": "Civic Loop", "road_id": "Depot Civic Bypass", "distance": 3, "travel_time_min": 8, "status": "open", "hazard": "", "hazard_type": "", "risk_score": 0.06},
+      {"from": "Civic Loop", "to": "Power Substation", "road_id": "Substation Road", "distance": 2, "travel_time_min": 7, "status": "hazardous", "hazard": "downed lines", "hazard_type": "power outage", "risk_score": 0.55},
+      {"from": "Power Substation", "to": "East Gym Shelter", "road_id": "East Service Lane", "distance": 2, "travel_time_min": 6, "status": "hazardous", "hazard": "utility hazard", "hazard_type": "power outage", "risk_score": 0.45}
+    ]
+  },
+  "Severe Weather Medical Surge": {
+    "nodes": ["Supply Hub", "Lakeside Clinic", "Civic Arena Shelter", "North Elementary Shelter", "Oak Tunnel", "Storm Drain Crossing", "Airport Road", "Fairgrounds Shelter", "South Medical Cache"],
+    "locations": {
+      "Supply Hub": {"type": "supply_hub", "latitude": 37.780, "longitude": -122.420, "risk_score": 0.03},
+      "Lakeside Clinic": {"type": "medical", "latitude": 37.794, "longitude": -122.446, "risk_score": 0.26},
+      "Civic Arena Shelter": {"type": "shelter", "latitude": 37.805, "longitude": -122.430, "risk_score": 0.10},
+      "North Elementary Shelter": {"type": "shelter", "latitude": 37.813, "longitude": -122.421, "risk_score": 0.12},
+      "Oak Tunnel": {"type": "road_node", "latitude": 37.792, "longitude": -122.431, "risk_score": 0.80},
+      "Storm Drain Crossing": {"type": "road_node", "latitude": 37.787, "longitude": -122.441, "risk_score": 0.55},
+      "Airport Road": {"type": "road_node", "latitude": 37.774, "longitude": -122.443, "risk_score": 0.18},
+      "Fairgrounds Shelter": {"type": "shelter", "latitude": 37.767, "longitude": -122.428, "risk_score": 0.11},
+      "South Medical Cache": {"type": "supply_cache", "latitude": 37.768, "longitude": -122.417, "risk_score": 0.09}
+    },
+    "edges": [
+      {"from": "Supply Hub", "to": "Oak Tunnel", "road_id": "Oak Tunnel Approach", "distance": 4, "travel_time_min": 12, "status": "impassable", "hazard": "fallen trees", "hazard_type": "blocked road", "risk_score": 1.0},
+      {"from": "Oak Tunnel", "to": "Civic Arena Shelter", "road_id": "Oak Tunnel North", "distance": 3, "travel_time_min": 9, "status": "impassable", "hazard": "fallen trees", "hazard_type": "blocked road", "risk_score": 1.0},
+      {"from": "Supply Hub", "to": "Storm Drain Crossing", "road_id": "Storm Drain West", "distance": 5, "travel_time_min": 14, "status": "uncertain", "hazard": "flash flood watch", "hazard_type": "flood", "risk_score": 0.48},
+      {"from": "Storm Drain Crossing", "to": "Lakeside Clinic", "road_id": "Clinic Flood Bypass", "distance": 3, "travel_time_min": 11, "status": "hazardous", "hazard": "standing water", "hazard_type": "flood", "risk_score": 0.52},
+      {"from": "Lakeside Clinic", "to": "Civic Arena Shelter", "road_id": "Clinic Arena Connector", "distance": 3, "travel_time_min": 10, "status": "open", "hazard": "ambulance traffic", "hazard_type": "medical emergency", "risk_score": 0.22},
+      {"from": "Supply Hub", "to": "Airport Road", "road_id": "Airport Road West", "distance": 6, "travel_time_min": 15, "status": "open", "hazard": "high winds", "hazard_type": "severe weather", "risk_score": 0.20},
+      {"from": "Airport Road", "to": "Civic Arena Shelter", "road_id": "Arena South Access", "distance": 5, "travel_time_min": 13, "status": "open", "hazard": "", "hazard_type": "", "risk_score": 0.08},
+      {"from": "Airport Road", "to": "Fairgrounds Shelter", "road_id": "Fairgrounds Access", "distance": 3, "travel_time_min": 8, "status": "open", "hazard": "", "hazard_type": "", "risk_score": 0.07},
+      {"from": "Fairgrounds Shelter", "to": "South Medical Cache", "road_id": "Medical Cache Loop", "distance": 3, "travel_time_min": 9, "status": "open", "hazard": "", "hazard_type": "", "risk_score": 0.06},
+      {"from": "South Medical Cache", "to": "Civic Arena Shelter", "road_id": "South Cache Arena Link", "distance": 6, "travel_time_min": 16, "status": "open", "hazard": "wind debris", "hazard_type": "severe weather", "risk_score": 0.18},
+      {"from": "Civic Arena Shelter", "to": "North Elementary Shelter", "road_id": "North Elementary Connector", "distance": 3, "travel_time_min": 9, "status": "open", "hazard": "", "hazard_type": "", "risk_score": 0.08},
+      {"from": "Lakeside Clinic", "to": "North Elementary Shelter", "road_id": "Clinic School Connector", "distance": 4, "travel_time_min": 12, "status": "open", "hazard": "clinic overflow traffic", "hazard_type": "medical emergency", "risk_score": 0.22}
     ]
   }
 }

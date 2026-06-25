@@ -12,8 +12,9 @@ The prototype helps answer:
 
 - Which roads are blocked or unsafe?
 - Which shelters need supplies?
+- Which shelters have capacity, accessibility support, and stronger safety scores?
 - Which supplies fit within a vehicle payload limit?
-- Which routes avoid known blocked roads?
+- Which ranked routes avoid known blocked roads and reduce hazard exposure?
 - Which recommendations require human review?
 
 ## How The Multi-Agent System Works
@@ -21,7 +22,7 @@ The prototype helps answer:
 The Streamlit app calls `RescueRouteOrchestrator`, which coordinates four focused agents:
 
 - `SignalIngestAgent` parses messy reports into structured Pydantic records.
-- `TerrainRouterAgent` uses NetworkX to find routes that avoid impassable roads and flag uncertainty.
+- `TerrainRouterAgent` uses NetworkX to find candidate routes, avoid impassable roads, rank alternatives, and flag uncertainty.
 - `ManifestAgent` builds a weight-valid supply manifest using simple priority ordering.
 - `SafetyReviewAgent` checks route safety, vehicle capacity, confidence thresholds, and human-review requirements.
 
@@ -75,6 +76,41 @@ streamlit run app.py
 
 Use the sidebar to choose a scenario, shelter, vehicle, road-closure toggle, hazard toggle, and safety confidence threshold. Run the full workflow for the cleanest demo path.
 
+## Scenario Data
+
+Editable local data lives under `data/`:
+
+- `scenarios.json` defines scenario summaries, hazard types, severity, default shelter, default vehicle, and planning notes.
+- `road_network.json` defines nodes, location metadata, route edges, travel time, road status, hazard type, and risk score.
+- `shelters.csv` defines shelter capacity, current occupancy, available capacity, accessibility notes, supplies, safety score, coordinates, and reviewer notes.
+- `shelter_needs.csv`, `vehicles.csv`, `supplies.csv`, and `emergency_reports.json` provide manifest, fleet, supply, and report inputs.
+
+The current sample data covers flood, wildfire, earthquake, blocked-road, severe-weather, and medical-surge conditions.
+
+## Route Visualization And Ranking
+
+The Route Planning section includes a lightweight network visualization rendered with Streamlit's built-in Graphviz chart support. It shows:
+
+- Shelters, supply points, road nodes, medical locations, command posts, and utility nodes.
+- Open, uncertain, hazardous, and impassable road segments.
+- The selected route in bold and alternate candidate routes with route styling.
+
+No new dependency is required for the visualization.
+
+The router generates up to 8 candidate simple paths with NetworkX, excludes impassable roads when road closures are enabled, then ranks candidates by a transparent score. Higher score is better:
+
+```text
+100
+- distance_penalty
+- time_penalty
+- road_risk_penalty
+- hazard_penalty
++ capacity_bonus
++ shelter_safety_bonus
+```
+
+The Streamlit UI displays the top-ranked route, at least the top 3 alternatives when available, route score, score breakdown, risk flags, and destination shelter capacity/safety metadata.
+
 ## Run Tests
 
 ```powershell
@@ -84,9 +120,10 @@ python -m pytest
 The tests prove:
 
 - Local agent skills load and drive agent behavior.
-- MCP client retrieves local mock data.
+- MCP client retrieves local mock data, including shelter metadata.
 - Orchestrator calls the MCP client before agents run.
 - Routes avoid roads marked `impassable`.
+- Alternate routes are generated and ranked with shelter metadata.
 - No verified route is returned when all roads are blocked.
 - Uncertain routes require review.
 - Manifests never exceed vehicle capacity.
@@ -115,7 +152,7 @@ The Streamlit app also includes a **Generate Evidence Bundle** action under the 
 2. Review messy incoming reports.
 3. Run the full workflow.
 4. Inspect the MCP Tool Call Log to see local tool access.
-5. Review the candidate route, avoided roads, risk flags, and supply manifest.
+5. Review the graph visualization, top route, route alternatives, avoided roads, risk flags, and supply manifest.
 6. Inspect the safety review.
 7. Enter reviewer notes and approve or reject the recommendation in simulation only.
 8. Review the evaluation dashboard.
@@ -146,8 +183,5 @@ These metrics show whether the prototype respects safety constraints, vehicle ca
 
 ## Future Improvements
 
-- Add richer scenario data and more shelters.
-- Add a simple graph visualization with Folium, PyVis, or another lightweight option.
-- Add alternate route ranking instead of only shortest-path selection.
 - Add scenario import/export for Kaggle notebook demonstrations.
 - Add stronger natural-language parsing while preserving the same safety gate.

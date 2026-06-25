@@ -34,6 +34,14 @@ class FakeMCPClient:
         self._record("get_vehicle_status")
         return {"vehicle_id": vehicle_id, "start_location": "Supply Hub", "max_payload_kg": 100}
 
+    def get_shelters(self, scenario=None):
+        self._record("get_shelters")
+        return [{"shelter_id": "Test Shelter", "available_capacity": 50, "safety_score": 0.9}]
+
+    def get_shelter(self, shelter_id, scenario=None):
+        self._record("get_shelter")
+        return {"shelter_id": shelter_id, "capacity": 100, "available_capacity": 50, "safety_score": 0.9}
+
     def get_shelter_needs(self, shelter_id, scenario=None):
         self._record("get_shelter_needs")
         return [{"item": "water", "quantity": 10}]
@@ -71,6 +79,7 @@ class FakeRouterAgent:
         return RouteResult(
             path=["Supply Hub", "Test Shelter"],
             total_distance=1,
+            score=95,
             used_roads=["Test Road"],
             confidence=0.95,
             explanation="Fake route",
