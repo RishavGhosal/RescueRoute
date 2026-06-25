@@ -27,6 +27,17 @@ The Streamlit app calls `RescueRouteOrchestrator`, which coordinates four focuse
 
 The system never claims to dispatch supplies. It records only simulation fields such as `approval_status` and `simulated_decision`.
 
+## Local Agent Skills
+
+RescueRoute includes a lightweight local skill configuration at `config/agent_skills.json`. The app loads this config at runtime through `src/agent_skills.py`, and each agent uses its own section:
+
+- `signal_ingest` controls known locations, incident keywords, supply aliases, request items, and uncertainty terms.
+- `terrain_router` controls blocked-road statuses, hazard-review statuses, and route confidence scoring.
+- `manifest` controls priority-based manifest ordering and unmet-request reasons.
+- `safety_review` controls safety-fail terms, uncertainty escalation terms, and mandatory human approval.
+
+The Streamlit UI displays these skills so the capstone demonstrates both agent specialization and multi-agent orchestration. The skills are local JSON config only; they do not require Ruflo, hidden MCP runtimes, external APIs, or private keys.
+
 ## Local MCP-Style Tool Layer
 
 The app uses a local MCP-style mock tool layer to expose disaster scenario data, road closures, hazards, shelter needs, and vehicle status through structured tool calls. This demonstrates MCP-style tool access without relying on real emergency systems or external APIs.
@@ -72,6 +83,7 @@ python -m pytest
 
 The tests prove:
 
+- Local agent skills load and drive agent behavior.
 - MCP client retrieves local mock data.
 - Orchestrator calls the MCP client before agents run.
 - Routes avoid roads marked `impassable`.
@@ -80,6 +92,22 @@ The tests prove:
 - Manifests never exceed vehicle capacity.
 - Low-confidence data triggers review.
 - Human approval is always required.
+
+## Generate Capstone Evidence Bundle
+
+Use this command to rerun every local mock scenario, capture aggregate evaluation metrics and scenario-level safety outcomes, and save a submission-ready artifact:
+
+```powershell
+python -m src.evidence_bundle --format json --output artifacts/rescueroute_evidence_bundle.json
+```
+
+CSV output is also available:
+
+```powershell
+python -m src.evidence_bundle --format csv --output artifacts/rescueroute_evidence_bundle.csv
+```
+
+The Streamlit app also includes a **Generate Evidence Bundle** action under the Evaluation Dashboard. The generated bundle uses only local mock data, calls the orchestrator workflow, keeps `approval_status` and `simulated_decision` as simulation-only fields, and records `real_world_action_taken=false`.
 
 ## Demo Scenario Walkthrough
 

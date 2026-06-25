@@ -131,4 +131,5 @@ def test_orchestrator_returns_complete_human_review_recommendation():
     assert recommendation.human_review_required is True
     assert recommendation.approval_status == "PENDING_HUMAN_REVIEW"
     assert recommendation.simulated_decision is None
+    assert recommendation.agent_skill_summary
     assert "dispatched" not in recommendation.model_dump()

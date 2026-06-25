@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from .agent_skills import AgentSkillRegistry
 from .manifest_agent import ManifestAgent
 from .mcp_client import MCPClient
 from .safety_review_agent import SafetyReviewAgent
@@ -18,12 +19,14 @@ class RescueRouteOrchestrator:
         router_agent: TerrainRouterAgent | None = None,
         manifest_agent: ManifestAgent | None = None,
         safety_agent: SafetyReviewAgent | None = None,
+        skill_registry: AgentSkillRegistry | None = None,
     ) -> None:
+        self.skill_registry = skill_registry or AgentSkillRegistry()
         self.mcp_client = mcp_client or MCPClient()
-        self.signal_agent = signal_agent or SignalIngestAgent()
-        self.router_agent = router_agent or TerrainRouterAgent()
-        self.manifest_agent = manifest_agent or ManifestAgent()
-        self.safety_agent = safety_agent or SafetyReviewAgent()
+        self.signal_agent = signal_agent or SignalIngestAgent(self.skill_registry.for_agent("signal_ingest"))
+        self.router_agent = router_agent or TerrainRouterAgent(self.skill_registry.for_agent("terrain_router"))
+        self.manifest_agent = manifest_agent or ManifestAgent(self.skill_registry.for_agent("manifest"))
+        self.safety_agent = safety_agent or SafetyReviewAgent(self.skill_registry.for_agent("safety_review"))
 
     @property
     def mcp_tool_calls(self) -> list[str]:
@@ -31,6 +34,9 @@ class RescueRouteOrchestrator:
 
     def get_scenarios(self) -> list[dict[str, Any]]:
         return self.mcp_client.get_scenarios()
+
+    def get_agent_skill_summary(self) -> list[dict[str, Any]]:
+        return self.skill_registry.summary()
 
     def run_signal_ingest(self, scenario: str):
         reports = self.mcp_client.get_emergency_reports(scenario)
@@ -128,4 +134,5 @@ class RescueRouteOrchestrator:
             approval_status="PENDING_HUMAN_REVIEW",
             simulated_decision=None,
             mcp_tool_calls=self.mcp_tool_calls,
+            agent_skill_summary=self.get_agent_skill_summary(),
         )

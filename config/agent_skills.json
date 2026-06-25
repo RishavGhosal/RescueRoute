@@ -1,0 +1,68 @@
+{
+  "signal_ingest": {
+    "skill_name": "Report extraction and uncertainty tagging",
+    "demonstrates": [
+      "location extraction",
+      "incident classification",
+      "supply request parsing",
+      "low-confidence flagging"
+    ],
+    "known_locations": [
+      "Pine Bridge",
+      "Northview Shelter",
+      "River Road",
+      "Route C",
+      "Ridge Shelter",
+      "Old Mill Overpass",
+      "East Gym Shelter",
+      "Harbor Road",
+      "Supply Hub"
+    ],
+    "closure_keywords": ["washed out", "impassable", "blocked", "closed", "avoid"],
+    "hazard_keywords": ["fire", "smoke", "aftershock", "uncertain", "rising"],
+    "uncertainty_terms": ["uncertain", "may be"],
+    "supply_aliases": {
+      "water bottles": "water",
+      "battery packs": "batteries"
+    },
+    "request_items": ["water", "blankets", "insulin", "first aid kits", "baby formula", "batteries"],
+    "vehicle_payload_pattern": "max payload\\s+(\\d+)\\s*kg"
+  },
+  "terrain_router": {
+    "skill_name": "Constraint-aware route planning",
+    "demonstrates": [
+      "blocked-road avoidance",
+      "hazard visibility",
+      "safe-fail no-route handling"
+    ],
+    "blocked_statuses": ["impassable"],
+    "review_statuses": ["uncertain", "hazardous"],
+    "base_confidence": 0.95,
+    "risk_penalty": 0.18,
+    "minimum_confidence": 0.35
+  },
+  "manifest": {
+    "skill_name": "Capacity-bounded manifest planning",
+    "demonstrates": [
+      "priority ordering",
+      "vehicle payload validation",
+      "unmet-request reporting"
+    ],
+    "sort_by_supply_priority": true,
+    "unmet_reason_missing_supply": "No supply definition",
+    "unmet_reason_capacity": "Vehicle capacity limit"
+  },
+  "safety_review": {
+    "skill_name": "Human-gated safety review",
+    "demonstrates": [
+      "impassable-route rejection",
+      "over-capacity rejection",
+      "uncertainty escalation",
+      "mandatory human approval"
+    ],
+    "fail_risk_terms": ["IMPASSABLE"],
+    "review_risk_terms": ["UNCERTAIN", "HAZARDOUS"],
+    "low_confidence_reason": "Low-confidence reports require review",
+    "human_approval_required": true
+  }
+}

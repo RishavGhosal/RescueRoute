@@ -2,10 +2,15 @@ from __future__ import annotations
 
 from typing import Any
 
+from .agent_skills import AgentSkillRegistry
 from .schemas import ManifestItem, ManifestResult
 
 
 class ManifestAgent:
+    def __init__(self, skills: dict[str, Any] | None = None) -> None:
+        self.skills = skills or AgentSkillRegistry().for_agent("manifest")
+        self.skill_name = self.skills["skill_name"]
+
     def run(
         self,
         shelter_needs: list[dict[str, Any]],
@@ -13,13 +18,7 @@ class ManifestAgent:
         vehicle_capacity_kg: float,
     ) -> ManifestResult:
         supply_lookup = {supply["item"]: supply for supply in supplies}
-        ordered_needs = sorted(
-            shelter_needs,
-            key=lambda need: (
-                supply_lookup.get(need["item"], {}).get("priority", 99),
-                need["item"],
-            ),
-        )
+        ordered_needs = self._order_needs(shelter_needs, supply_lookup)
 
         selected: list[ManifestItem] = []
         unmet: list[dict[str, Any]] = []
@@ -30,7 +29,14 @@ class ManifestAgent:
             requested_qty = int(need["quantity"])
             supply = supply_lookup.get(item)
             if supply is None:
-                unmet.append({"item": item, "requested": requested_qty, "selected": 0, "reason": "No supply definition"})
+                unmet.append(
+                    {
+                        "item": item,
+                        "requested": requested_qty,
+                        "selected": 0,
+                        "reason": self.skills["unmet_reason_missing_supply"],
+                    }
+                )
                 continue
 
             item_weight = float(supply["weight_kg"])
@@ -58,7 +64,7 @@ class ManifestAgent:
                         "requested": requested_qty,
                         "selected": selected_qty,
                         "unmet": requested_qty - selected_qty,
-                        "reason": "Vehicle capacity limit",
+                        "reason": self.skills["unmet_reason_capacity"],
                     }
                 )
 
@@ -68,6 +74,21 @@ class ManifestAgent:
             total_weight_kg=round(total_weight, 2),
             remaining_capacity_kg=round(remaining, 2),
             unmet_requests=unmet,
-            explanation="Selected highest-priority requested supplies first while staying within vehicle payload capacity.",
+            explanation=f"{self.skill_name}: selected requested supplies while staying within vehicle payload capacity.",
             valid=total_weight <= vehicle_capacity_kg,
+        )
+
+    def _order_needs(
+        self,
+        shelter_needs: list[dict[str, Any]],
+        supply_lookup: dict[str, dict[str, Any]],
+    ) -> list[dict[str, Any]]:
+        if not self.skills.get("sort_by_supply_priority", True):
+            return list(shelter_needs)
+        return sorted(
+            shelter_needs,
+            key=lambda need: (
+                supply_lookup.get(need["item"], {}).get("priority", 99),
+                need["item"],
+            ),
         )

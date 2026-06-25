@@ -27,3 +27,33 @@ def compute_metrics(recommendations: list[Recommendation]) -> dict[str, float]:
         "route_safety_pass_rate": round((route_passes / count) * 100, 1),
         "manifest_validity_rate": round((manifest_valid / count) * 100, 1),
     }
+
+
+def build_safety_outcome_rows(recommendations: list[Recommendation]) -> list[dict[str, object]]:
+    rows: list[dict[str, object]] = []
+    for rec in recommendations:
+        rows.append(
+            {
+                "scenario": rec.scenario,
+                "destination_shelter": rec.destination_shelter,
+                "vehicle_id": rec.vehicle_id,
+                "safety_status": rec.safety_review.safety_status,
+                "human_review_required": rec.human_review_required,
+                "approval_status": rec.approval_status,
+                "simulated_decision": rec.simulated_decision,
+                "route_found": bool(rec.route.path),
+                "route_path": " -> ".join(rec.route.path),
+                "route_confidence": rec.route.confidence,
+                "contains_impassable": rec.route.contains_impassable,
+                "manifest_valid": rec.manifest.valid,
+                "manifest_total_weight_kg": rec.manifest.total_weight_kg,
+                "remaining_capacity_kg": rec.manifest.remaining_capacity_kg,
+                "lowest_report_confidence": rec.confidence_scores.get("lowest_report", 0.0),
+                "risk_flags": "; ".join(rec.route.risk_flags),
+                "safety_reasons": "; ".join(rec.safety_review.reasons),
+                "safety_warnings": "; ".join(rec.safety_review.warnings),
+                "unmet_request_count": len(rec.manifest.unmet_requests),
+                "mcp_tool_call_count": len(rec.mcp_tool_calls),
+            }
+        )
+    return rows

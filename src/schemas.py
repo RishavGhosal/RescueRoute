@@ -69,6 +69,7 @@ class Recommendation(BaseModel):
     approval_status: ApprovalStatus = "PENDING_HUMAN_REVIEW"
     simulated_decision: str | None = None
     mcp_tool_calls: list[str] = Field(default_factory=list)
+    agent_skill_summary: list[dict[str, Any]] = Field(default_factory=list)
 
 
 class ApprovalRecord(BaseModel):

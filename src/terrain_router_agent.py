@@ -4,10 +4,15 @@ from typing import Any
 
 import networkx as nx
 
+from .agent_skills import AgentSkillRegistry
 from .schemas import RouteResult
 
 
 class TerrainRouterAgent:
+    def __init__(self, skills: dict[str, Any] | None = None) -> None:
+        self.skills = skills or AgentSkillRegistry().for_agent("terrain_router")
+        self.skill_name = self.skills["skill_name"]
+
     def run(
         self,
         road_network: dict[str, Any],
@@ -24,7 +29,7 @@ class TerrainRouterAgent:
 
         for edge in road_network["edges"]:
             status = edge["status"]
-            if closures_enabled and status == "impassable":
+            if closures_enabled and status in self.skills["blocked_statuses"]:
                 avoided_roads.append(edge["road_id"])
                 continue
             graph.add_edge(
@@ -66,14 +71,20 @@ class TerrainRouterAgent:
             edge = graph[left][right]
             total_distance += float(edge["weight"])
             used_roads.append(edge["road_id"])
-            if edge["status"] == "impassable":
+            if edge["status"] in self.skills["blocked_statuses"]:
                 contains_impassable = True
                 risk_flags.append(f"IMPASSABLE_ROAD_USED: {edge['road_id']}")
-            if hazards_enabled and edge["status"] in {"uncertain", "hazardous"}:
+            if hazards_enabled and edge["status"] in self.skills["review_statuses"]:
                 risk_flags.append(f"{edge['status'].upper()}_ROAD: {edge['road_id']}")
 
-        confidence = max(0.35, 0.95 - (0.18 * len(risk_flags)))
-        explanation = f"Selected the lowest-cost route from {start} to {destination} while avoiding impassable roads."
+        confidence = max(
+            float(self.skills["minimum_confidence"]),
+            float(self.skills["base_confidence"]) - (float(self.skills["risk_penalty"]) * len(risk_flags)),
+        )
+        explanation = (
+            f"{self.skill_name}: selected the lowest-cost route from {start} to {destination} "
+            "while avoiding impassable roads."
+        )
         if risk_flags:
             explanation += " The route contains uncertain or hazardous segments and requires human review."
 

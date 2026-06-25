@@ -29,5 +29,8 @@ Thumbs.db
 # Logs
 *.log
 
+# Generated capstone artifacts
+artifacts/
+
 # Notebook checkpoints
 .ipynb_checkpoints/

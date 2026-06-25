@@ -7,6 +7,7 @@ import pandas as pd
 import streamlit as st
 
 from src.evaluation import compute_metrics
+from src.evidence_bundle import write_evidence_bundle
 from src.mcp_server import DATA_DIR
 from src.orchestrator import RescueRouteOrchestrator
 from src.utils import build_approval_record
@@ -43,6 +44,21 @@ def show_mcp_log(logs: list[str]) -> None:
         st.info("No mock MCP tool calls have been recorded for this run yet.")
 
 
+def show_agent_skills(orchestrator: RescueRouteOrchestrator) -> None:
+    st.subheader("Agent Skills")
+    st.caption("Loaded from local config at runtime. These settings drive the agents; they are not external services.")
+    skill_rows = []
+    for skill in orchestrator.get_agent_skill_summary():
+        skill_rows.append(
+            {
+                "agent": skill["agent"],
+                "skill": skill["skill_name"],
+                "demonstrates": ", ".join(skill["demonstrates"]),
+            }
+        )
+    st.dataframe(pd.DataFrame(skill_rows), hide_index=True, use_container_width=True)
+
+
 def main() -> None:
     st.set_page_config(page_title="RescueRoute", layout="wide")
     scenarios, vehicles, shelter_needs, raw_reports = load_static_data()
@@ -55,6 +71,7 @@ def main() -> None:
 
     st.title("RescueRoute: Crisis Logistics Decision-Support Agent")
     st.warning(DISCLAIMER)
+    show_agent_skills(orchestrator)
 
     scenario_names = [scenario["scenario"] for scenario in scenarios]
     scenario = st.sidebar.selectbox("Select scenario", scenario_names)
@@ -176,6 +193,22 @@ def main() -> None:
         st.write("Reasons:", safety_review.reasons or "None")
         st.write("Warnings:", safety_review.warnings or "None")
         st.info("Human approval is always required before any simulated recommendation is finalized.")
+        if "recommendation" in st.session_state:
+            with st.expander("Agent skills used in this recommendation"):
+                st.dataframe(
+                    pd.DataFrame(
+                        [
+                            {
+                                "agent": skill["agent"],
+                                "skill": skill["skill_name"],
+                                "demonstrates": ", ".join(skill["demonstrates"]),
+                            }
+                            for skill in st.session_state.recommendation.agent_skill_summary
+                        ]
+                    ),
+                    hide_index=True,
+                    use_container_width=True,
+                )
 
     st.header("Human Approval Gate")
     reviewer_notes = st.text_area("Reviewer notes")
@@ -228,6 +261,37 @@ def main() -> None:
         "These metrics matter because the prototype should fail safe, avoid known blocked roads, respect vehicle capacity, "
         "and make uncertainty visible to a human reviewer."
     )
+
+    st.subheader("Capstone Evidence Bundle")
+    evidence_format = st.radio("Artifact format", ["json", "csv"], horizontal=True)
+    if st.button("Generate Evidence Bundle"):
+        output_path = Path("artifacts") / f"rescueroute_evidence_bundle.{evidence_format}"
+        saved_path, bundle = write_evidence_bundle(
+            output_path=output_path,
+            output_format=evidence_format,
+            confidence_threshold=confidence_threshold,
+            closures_enabled=closures_enabled,
+            hazards_enabled=hazards_enabled,
+        )
+        st.session_state.evidence_bundle_path = saved_path
+        st.session_state.evidence_bundle = bundle
+        st.success(f"Saved simulation evidence artifact to {saved_path}")
+
+    if "evidence_bundle" in st.session_state:
+        bundle = st.session_state.evidence_bundle
+        saved_path = st.session_state.evidence_bundle_path
+        st.dataframe(pd.DataFrame(bundle["safety_outcomes"]), hide_index=True, use_container_width=True)
+        mime_type = "application/json" if saved_path.suffix == ".json" else "text/csv"
+        st.download_button(
+            "Download Evidence Bundle",
+            data=saved_path.read_bytes(),
+            file_name=saved_path.name,
+            mime=mime_type,
+        )
+        st.caption(
+            "The bundle reruns local mock scenarios through the orchestrator and records metrics, safety outcomes, "
+            "MCP tool-call evidence, and simulation-only approval fields."
+        )
 
 
 if __name__ == "__main__":
