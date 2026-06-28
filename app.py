@@ -10,6 +10,7 @@ from src.evaluation import compute_metrics
 from src.evidence_bundle import write_evidence_bundle
 from src.graph_visualization import build_route_network_dot
 from src.mcp_server import DATA_DIR
+from src.notebook_replay import write_notebook_run_export
 from src.orchestrator import RescueRouteOrchestrator
 from src.utils import build_approval_record
 
@@ -339,6 +340,36 @@ def main() -> None:
         st.caption(
             "The bundle reruns local mock scenarios through the orchestrator and records metrics, safety outcomes, "
             "MCP tool-call evidence, and simulation-only approval fields."
+        )
+
+    st.subheader("Kaggle Notebook Replay Export")
+    st.caption(
+        "Exports the current scenario run as plain JSON for notebook import or replay. "
+        "The artifact keeps the human approval gate, safety constraints, MCP evidence, and simulation-only fields visible."
+    )
+    if st.button("Export Current Run For Notebook Replay", disabled=active_recommendation is None):
+        output_path = Path("artifacts") / "rescueroute_notebook_run.json"
+        saved_path, notebook_artifact = write_notebook_run_export(
+            recommendation=active_recommendation,
+            output_path=output_path,
+            confidence_threshold=confidence_threshold,
+            closures_enabled=closures_enabled,
+            hazards_enabled=hazards_enabled,
+        )
+        st.session_state.notebook_replay_path = saved_path
+        st.session_state.notebook_replay_artifact = notebook_artifact
+        st.success(f"Saved notebook replay artifact to {saved_path}")
+
+    if "notebook_replay_artifact" in st.session_state:
+        notebook_artifact = st.session_state.notebook_replay_artifact
+        saved_path = st.session_state.notebook_replay_path
+        st.json(notebook_artifact["safety_constraints"], expanded=False)
+        st.dataframe(pd.DataFrame([notebook_artifact["safety_outcome"]]), hide_index=True, use_container_width=True)
+        st.download_button(
+            "Download Notebook Replay JSON",
+            data=saved_path.read_bytes(),
+            file_name=saved_path.name,
+            mime="application/json",
         )
 
 

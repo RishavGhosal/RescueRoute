@@ -15,6 +15,7 @@ This is a simulated decision-support prototype for educational purposes only. It
 - Lightweight route-network visualization using Streamlit's built-in Graphviz chart support.
 - Visible MCP Tool Call Log and mandatory human approval gate.
 - Local evidence-bundle generation for capstone/demo review.
+- Kaggle notebook-friendly single-run export, import validation, and replay helper.
 
 ## Problem Statement
 
@@ -192,6 +193,41 @@ python -m src.evidence_bundle --format csv --output artifacts/rescueroute_eviden
 
 The Streamlit app also includes a **Generate Evidence Bundle** action under the Evaluation Dashboard. The generated bundle uses only local mock data, calls the orchestrator workflow, keeps `approval_status` and `simulated_decision` as simulation-only fields, and records `real_world_action_taken=false`.
 
+## Export And Replay A Notebook Run
+
+After running a scenario in the Streamlit app, use **Export Current Run For Notebook Replay** under the Evaluation Dashboard. This saves a plain JSON artifact at:
+
+```text
+artifacts/rescueroute_notebook_run.json
+```
+
+The artifact contains the original run request, safety constraints, scenario-level safety outcome, MCP tool-call evidence, and the full recommendation. It remains simulation-only: `human_approval_gate_required=true`, `educational_simulation_only=true`, `real_world_action_taken=false`, and approval state uses only `approval_status` and `simulated_decision`.
+
+In a Kaggle notebook, the JSON can be inspected directly:
+
+```python
+import json
+import pandas as pd
+
+with open("/kaggle/input/rescueroute-notebook-run/rescueroute_notebook_run.json", "r", encoding="utf-8") as handle:
+    run = json.load(handle)
+
+pd.DataFrame([run["safety_outcome"]])
+run["safety_constraints"]
+```
+
+If the RescueRoute project source is available in the notebook environment, the saved run can also be validated and replayed through the same local MCP-style orchestrator path:
+
+```python
+from src.notebook_replay import load_notebook_run, replay_notebook_run
+
+run = load_notebook_run("artifacts/rescueroute_notebook_run.json")
+replayed = replay_notebook_run(run)
+replayed["safety_outcome"]
+```
+
+Replay reruns the saved scenario, shelter, vehicle, closure, hazard, and confidence-threshold settings through `RescueRouteOrchestrator`. It does not perform real routing or dispatch.
+
 ## Demo Scenario Walkthrough
 
 1. Select `Flood Scenario`, `Northview Shelter`, and `Truck A`.
@@ -230,5 +266,5 @@ These metrics show whether the prototype respects safety constraints, vehicle ca
 
 ## Future Improvements
 
-- Add scenario import/export for Kaggle notebook demonstrations.
+- Add richer notebook comparison views for original versus replayed runs.
 - Add stronger natural-language parsing while preserving the same safety gate.
