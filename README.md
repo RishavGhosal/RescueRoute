@@ -228,6 +228,18 @@ replayed["safety_outcome"]
 
 Replay reruns the saved scenario, shelter, vehicle, closure, hazard, and confidence-threshold settings through `RescueRouteOrchestrator`. It does not perform real routing or dispatch.
 
+## Kaggle Starter Notebook
+
+The project includes a reviewer-facing starter notebook at:
+
+```text
+notebooks/rescueroute_kaggle_starter.ipynb
+```
+
+Use it with the exported `rescueroute_notebook_run.json` artifact. In Kaggle, upload the JSON as a Dataset named `rescueroute-notebook-run`, or set `RUN_JSON_PATH` in the notebook to the dataset path you choose. The notebook loads the saved safety constraints and scenario outcome, shows the local mock MCP evidence and agent skill summary, and optionally replays the saved run through `src.notebook_replay` when the RescueRoute source folder is also available.
+
+The notebook remains simulation-only. It keeps `real_world_action_taken=false`, preserves the human approval gate, and uses `approval_status` plus `simulated_decision` rather than any real dispatch state.
+
 ## Demo Scenario Walkthrough
 
 1. Select `Flood Scenario`, `Northview Shelter`, and `Truck A`.
