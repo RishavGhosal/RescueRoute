@@ -14,18 +14,20 @@ RescueRoute is a simulated crisis-logistics decision-support prototype for educa
 
 ## Reusable Artifacts
 
-Fresh all-scenario evidence was generated on June 28, 2026 using:
+Rebuild the complete final submission package from the current repo with:
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.evidence_bundle --format json --output artifacts\rescueroute_evidence_bundle.json
-.\.venv\Scripts\python.exe -m src.evidence_bundle --format csv --output artifacts\rescueroute_evidence_bundle.csv
+python -m src.final_submission
 ```
 
-The Streamlit app also includes a Kaggle notebook-friendly single-run export. After running a scenario, use **Export Current Run For Notebook Replay** to save:
+This regenerates:
 
-```text
-artifacts/rescueroute_notebook_run.json
-```
+- `artifacts/rescueroute_evidence_bundle.json`
+- `artifacts/rescueroute_evidence_bundle.csv`
+- `artifacts/rescueroute_notebook_run.json`
+- `submission/evidence_snapshot.md`
+- `RescueRoute_submission.zip`
 
-Both artifact types are simulation-only. They record safety constraints, MCP-style tool-call evidence, and human-review fields; they do not record real-world dispatch.
+The notebook replay artifact is created from the default local mock scenario without requiring a manual Streamlit click. The Streamlit app still includes **Export Current Run For Notebook Replay** when you want a scenario-specific replay artifact from an interactive run.
 
+All artifact types are simulation-only. They record safety constraints, MCP-style tool-call evidence, and human-review fields; they do not record real-world dispatch.

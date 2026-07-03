@@ -16,6 +16,7 @@ This is a simulated decision-support prototype for educational purposes only. It
 - Visible MCP Tool Call Log and mandatory human approval gate.
 - Local evidence-bundle generation for capstone/demo review.
 - Kaggle notebook-friendly single-run export, import validation, and replay helper.
+- One-command final submission rebuild for the July 6, 2026 Kaggle deadline.
 
 ## Problem Statement
 
@@ -178,6 +179,14 @@ The tests prove:
 - Human approval is always required.
 
 ## Generate Capstone Evidence Bundle
+
+For the final Kaggle package, use one command to regenerate the JSON/CSV evidence bundle, create the notebook replay JSON without a Streamlit click, refresh `submission/evidence_snapshot.md`, and rebuild `RescueRoute_submission.zip`:
+
+```powershell
+python -m src.final_submission
+```
+
+The command uses the same local MCP-style orchestrator path as the app, keeps the human approval gate visible, and writes only simulation fields such as `approval_status` and `simulated_decision`.
 
 Use this command to rerun every local mock scenario, capture aggregate evaluation metrics and scenario-level safety outcomes, and save a submission-ready artifact:
 

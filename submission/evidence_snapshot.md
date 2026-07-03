@@ -1,6 +1,6 @@
 # Evidence Snapshot
 
-Generated on June 28, 2026 from local mock data using `src.evidence_bundle`.
+Generated on July 3, 2026 from local mock data using `python -m src.final_submission`.
 
 ## Bundle Metadata
 
@@ -38,4 +38,3 @@ Generated on June 28, 2026 from local mock data using `src.evidence_bundle`.
 The evidence bundle shows that RescueRoute can run every included mock scenario through the local orchestrated agent workflow while preserving the core safety rules: avoid impassable routes, keep manifests within capacity, and require human review in every case.
 
 These metrics are evidence of simulation behavior only. They are not field validation, emergency-response validation, or production certification.
-
